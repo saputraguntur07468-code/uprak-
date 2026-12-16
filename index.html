@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Platform pembelajaran Teknik Komputer dan Jaringan (TKJ). Belajar jaringan, hardware, Linux, MikroTik, dan pemrograman.">
+<title>Ruang TKJ — Belajar Teknologi</title>
+<style>
+:root{--blue:#527fa0;--blue-dark:#29434d;--yellow:#e8ed00;--ink:#17252c;--muted:#64747d;--paper:#f4f7f8;--white:#fff;--line:#e1e8eb;--shadow:0 12px 35px rgba(31,57,70,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.container{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.5px}.brand img{width:48px;height:48px;object-fit:contain}.brand span{font-size:1.12rem}.brand small{display:block;color:var(--muted);font-size:.68rem;font-weight:600;letter-spacing:.08em}
+.navlinks{display:flex;align-items:center;gap:25px;color:#52636c;font-size:.92rem;font-weight:650}.navlinks a:hover{color:var(--blue)}.menu{display:none;border:0;background:#edf2f4;border-radius:10px;padding:9px 12px}
+.hero{padding:76px 0 66px;background:radial-gradient(circle at 85% 25%,rgba(232,237,0,.19),transparent 24%),linear-gradient(125deg,#29434d,#527fa0);color:white;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:7px 13px;font-size:.78rem;font-weight:750;letter-spacing:.08em;color:#f2f4a1}.dot{width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+h1{font-size:clamp(2.5rem,5vw,4.55rem);line-height:1.04;letter-spacing:-.055em;margin:22px 0}.hero p{max-width:600px;color:#dce8ed;font-size:1.08rem}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:12px 19px;font-weight:800;border:1px solid transparent;transition:.2s}.btn-primary{background:var(--yellow);color:#26383f}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px #101f283d}.btn-ghost{border-color:#ffffff70;color:white}.hero-logo{display:flex;justify-content:center;align-items:center}.hero-logo img{width:min(330px,85%);filter:drop-shadow(0 20px 30px #101f2840);border-radius:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:35px;max-width:540px}.stat{border-left:2px solid var(--yellow);padding-left:13px}.stat strong{display:block;font-size:1.25rem}.stat span{font-size:.78rem;color:#d5e1e6}
+section{padding:76px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.kicker{color:var(--blue);font-size:.76rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.section-head h2{font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.04em;line-height:1.15;margin:8px 0}.section-head p{margin:0;color:var(--muted);max-width:490px}
+.searchbar{display:flex;gap:10px;margin:0 0 22px}.searchbar input{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit;outline:none}.searchbar input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #527fa020}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.course{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 20px rgba(31,57,70,.035);transition:.2s;display:flex;flex-direction:column;min-height:245px}.course:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.course-icon{width:48px;height:48px;border-radius:14px;background:#edf3f6;display:grid;place-items:center;font-size:1.45rem}.course h3{margin:17px 0 6px;font-size:1.12rem}.course p{margin:0;color:var(--muted);font-size:.9rem}.course-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:20px;color:var(--blue);font-weight:800;font-size:.84rem}.tag{font-size:.72rem;color:#60717a;background:#f0f4f5;border-radius:30px;padding:5px 9px}
+.path{background:#eaf0f3}.path-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step{background:white;border-radius:16px;padding:20px;border:1px solid #dfe8ec}.step-num{width:31px;height:31px;display:grid;place-items:center;background:var(--yellow);border-radius:9px;font-weight:900;color:#293d45}.step h3{font-size:1rem;margin:14px 0 5px}.step p{margin:0;color:var(--muted);font-size:.86rem}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.lab{background:var(--blue-dark);color:white;border-radius:20px;padding:28px;position:relative;overflow:hidden}.lab:nth-child(2){background:#527fa0}.lab .lab-icon{font-size:1.8rem}.lab h3{font-size:1.35rem;margin:12px 0 7px}.lab p{color:#dce7eb;margin:0 0 18px}.lab a{display:inline-flex;color:var(--yellow);font-weight:850}
+.quiz-wrap{background:white;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow);max-width:760px}.quiz-top{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem;font-weight:750}.progress{height:7px;background:#edf1f2;border-radius:10px;margin:14px 0 23px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--blue);transition:.25s}.quiz-wrap h3{margin:0 0 18px;font-size:1.2rem}.answers{display:grid;gap:10px}.answer{padding:12px 15px;border:1px solid var(--line);background:white;border-radius:11px;text-align:left;color:var(--ink)}.answer:hover{border-color:var(--blue);background:#f5f9fb}.answer:disabled{cursor:default}.answer.correct{border-color:#4b9b72;background:#edf8f1}.answer.wrong{border-color:#cf7777;background:#fff1f1}.feedback{min-height:28px;margin:14px 0 0;color:var(--muted);font-weight:700;font-size:.9rem}.quiz-next{margin-top:12px;background:var(--blue-dark);color:white;border:0;border-radius:10px;padding:10px 16px;font-weight:800}.quiz-next:disabled{opacity:.35;cursor:not-allowed}
+footer{background:#203841;color:#dce7eb;padding:36px 0}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-brand{display:flex;align-items:center;gap:12px;font-weight:850}.footer-brand img{width:44px;height:44px;object-fit:contain;border-radius:8px}.footer-note{font-size:.82rem;color:#afc1c8}
+.empty{grid-column:1/-1;padding:25px;text-align:center;color:var(--muted);background:white;border-radius:14px}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr .55fr;gap:20px}.course-grid{grid-template-columns:repeat(2,1fr)}.path-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.container{width:min(100% - 28px,1120px)}.nav{height:66px}.menu{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:white;padding:18px 22px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:15px}.navlinks.open{display:flex}.hero{padding:55px 0}.hero-grid{grid-template-columns:1fr}.hero-logo{display:none}h1{font-size:2.8rem}.stats{gap:8px}.stat strong{font-size:1.08rem}.stat span{font-size:.7rem}section{padding:55px 0}.section-head{display:block}.section-head p{margin-top:10px}.course-grid,.lab-grid{grid-template-columns:1fr}.path-grid{grid-template-columns:1fr 1fr}.footer-row{align-items:flex-start;flex-direction:column}.quiz-wrap{padding:20px}}
+@media(max-width:390px){.path-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#beranda"><img src="assets/logo-tkj.png" alt="Logo Yayasan Tri Karya Pembangunan Gunung Banjar Asri"><span>RUANG TKJ<small>LEARN • PRACTICE • BUILD</small></span></a>
+  <button class="menu" id="menuBtn" aria-label="Buka menu">☰</button>
+  <nav class="navlinks" id="navLinks"><a href="#materi">Materi</a><a href="#jalur">Jalur Belajar</a><a href="#praktik">Lab Praktik</a><a href="#kuis">Kuis</a></nav>
+ </div>
+</header>
+<main>
+<section class="hero" id="beranda">
+ <div class="container hero-grid">
+  <div>
+   <span class="eyebrow"><i class="dot"></i> PLATFORM PEMBELAJARAN TKJ</span>
+   <h1>Kenali teknologi.<br><span style="color:var(--yellow)">Bangun kemampuan.</span></h1>
+   <p>Tempat belajar Teknik Komputer dan Jaringan dari dasar hingga praktik. Pahami konsepnya, coba langsung, lalu tingkatkan kemampuanmu satu langkah demi satu langkah.</p>
+   <div class="hero-actions"><a class="btn btn-primary" href="#materi">Mulai belajar ↗</a><a class="btn btn-ghost" href="#jalur">Lihat jalur belajar</a></div>
+   <div class="stats"><div class="stat"><strong>01</strong><span>Mulai dari dasar</span></div><div class="stat"><strong>02</strong><span>Belajar sambil praktik</span></div><div class="stat"><strong>03</strong><span>Uji pemahaman</span></div></div>
+  </div>
+  <div class="hero-logo"><img src="assets/logo-tkj.png" alt="Logo sekolah"></div>
+ </div>
+</section>
+
+<section id="materi">
+ <div class="container">
+  <div class="section-head"><div><span class="kicker">Pusat materi</span><h2>Jelajahi dunia TKJ</h2></div><p>Pilih topik yang ingin kamu pelajari. Setiap bidang punya peran penting dalam membangun dan mengelola sistem komputer serta jaringan.</p></div>
+  <div class="searchbar"><input id="courseSearch" type="search" placeholder="Cari materi, misalnya: IP Address, Linux, MikroTik..." aria-label="Cari materi"></div>
+  <div class="course-grid" id="courseGrid">
+   <article class="course" data-search="dasar jaringan komputer lan wan osi tcp ip topologi"><div class="course-icon">🌐</div><h3>Dasar Jaringan Komputer</h3><p>Kenali LAN, WAN, topologi, perangkat jaringan, serta model OSI dan TCP/IP.</p><div class="course-foot"><span>Pelajari konsep →</span><span class="tag">Pemula</span></div></article>
+   <article class="course" data-search="ip address ipv4 ipv6 subnetting gateway dns dhcp"><div class="course-icon">🔢</div><h3>IP Address & Subnetting</h3><p>Pelajari IPv4, IPv6, subnet mask, network ID, broadcast, gateway, dan DNS.</p><div class="course-foot"><span>Pelajari konsep →</span><span class="tag">Pemula–Menengah</span></div></article>
+   <article class="course" data-search="mikrotik routeros winbox dhcp firewall routing"><div class="course-icon">📡</div><h3>MikroTik & RouterOS</h3><p>Mulai dari pengenalan RouterOS, WinBox, DHCP, routing, hingga firewall.</p><div class="course-foot"><span>Pelajari konsep →</span><span class="tag">Menengah</span></div></article>
+   <article class="course" data-search="hardware komputer cpu ram motherboard ssd troubleshooting"><div class="course-icon">🖥️</div><h3>Hardware Komputer</h3><p>Kenali komponen komputer, fungsi setiap perangkat, perakitan, dan troubleshooting.</p><div class="course-foot"><span>Pelajari konsep →</span><span class="tag">Pemula</span></div></article>
+   <article class="course" data-search="linux ubuntu terminal server ssh bind dns"><div class="course-icon">🐧</div><h3>Linux & Server</h3><p>Belajar terminal Linux, manajemen file, layanan server, SSH, dan konfigurasi dasar.</p><div class="course-foot"><span>Pelajari konsep →</span><span class="tag">Menengah</span></div></article>
+   <article class="course" data-search="pemrograman html css javascript php website"><div class="course-icon">💻</div><h3>Pemrograman Web</h3><p>Bangun website dengan HTML, CSS, JavaScript, dan pengenalan PHP.</p><div class="course-foot"><span>Pelajari konsep →</span><span class="tag">Pemula–Menengah</span></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="path" id="jalur">
+ <div class="container">
+  <div class="section-head"><div><span class="kicker">Panduan belajar</span><h2>Mulai dari mana?</h2></div><p>Ikuti urutan ini agar fondasi teknismu kuat sebelum masuk ke konfigurasi yang lebih kompleks.</p></div>
+  <div class="path-grid">
+   <article class="step"><span class="step-num">1</span><h3>Pahami dasar komputer</h3><p>Kenali hardware, software, sistem operasi, dan cara komputer bekerja.</p></article>
+   <article class="step"><span class="step-num">2</span><h3>Kuasai jaringan dasar</h3><p>Pelajari topologi, OSI, TCP/IP, IP address, subnetting, dan DNS.</p></article>
+   <article class="step"><span class="step-num">3</span><h3>Latihan konfigurasi</h3><p>Coba Linux, layanan jaringan, MikroTik, dan perangkat jaringan.</p></article>
+   <article class="step"><span class="step-num">4</span><h3>Buat proyek</h3><p>Rancang jaringan kecil, dokumentasikan, uji, dan evaluasi hasilnya.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="praktik">
+ <div class="container">
+  <div class="section-head"><div><span class="kicker">Belajar aktif</span><h2>Ruang praktik</h2></div><p>Teori akan lebih mudah dipahami ketika kamu mengujinya sendiri. Gunakan aktivitas ini sebagai ide latihan.</p></div>
+  <div class="lab-grid">
+   <article class="lab"><div class="lab-icon">🧪</div><h3>Lab Jaringan Dasar</h3><p>Rancang jaringan lokal sederhana. Tentukan IP address, gateway, lalu uji koneksi antarperangkat menggunakan ping.</p><a href="#kuis">Uji pemahaman →</a></article>
+   <article class="lab"><div class="lab-icon">⚙️</div><h3>Lab Linux & Server</h3><p>Kenali terminal, struktur direktori, alamat IP antarmuka, dan konsep layanan server melalui lingkungan latihan.</p><a href="#materi">Pilih materi →</a></article>
+  </div>
+ </div>
+</section>
+
+<section id="kuis" class="path">
+ <div class="container">
+  <div class="section-head"><div><span class="kicker">Cek pemahaman</span><h2>Kuis singkat TKJ</h2></div><p>Jawab pertanyaan berikut untuk menguji konsep jaringan dasar.</p></div>
+  <div class="quiz-wrap">
+   <div class="quiz-top"><span id="qCount">Pertanyaan 1 dari 3</span><span id="qScore">Skor: 0</span></div>
+   <div class="progress"><span id="qProgress"></span></div>
+   <h3 id="qText">Perangkat yang berfungsi menghubungkan beberapa jaringan berbeda adalah...</h3>
+   <div class="answers" id="answers"></div>
+   <div class="feedback" id="feedback" aria-live="polite"></div>
+   <button class="quiz-next" id="nextBtn" disabled>Soal berikutnya →</button>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="container footer-row"><div class="footer-brand"><img src="assets/logo-tkj.png" alt=""><span>RUANG TKJ</span></div><div class="footer-note">Media belajar Teknik Komputer dan Jaringan · Belajar dengan rasa ingin tahu.</div></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+document.getElementById('courseSearch').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase().trim();let visible=0;
+ document.querySelectorAll('.course').forEach(card=>{const show=(card.dataset.search+' '+card.innerText).toLowerCase().includes(q);card.style.display=show?'flex':'none';if(show)visible++;});
+ let empty=document.getElementById('emptyCourses');
+ if(!visible&&!empty){empty=document.createElement('div');empty.id='emptyCourses';empty.className='empty';empty.textContent='Materi belum ditemukan. Coba kata kunci lain.';document.getElementById('courseGrid').appendChild(empty);}
+ if(visible&&empty)empty.remove();
+});
+const questions=[
+ {q:'Perangkat yang berfungsi menghubungkan beberapa jaringan berbeda adalah...',a:['Switch','Router','Hub','Repeater'],correct:1,why:'Router meneruskan paket data antarjaringan berdasarkan alamat IP.'},
+ {q:'Berapa jumlah bit pada alamat IPv4?',a:['16 bit','32 bit','64 bit','128 bit'],correct:1,why:'IPv4 memiliki panjang 32 bit, sedangkan IPv6 memiliki panjang 128 bit.'},
+ {q:'Layanan yang menerjemahkan nama domain menjadi alamat IP adalah...',a:['DHCP','FTP','DNS','HTTP'],correct:2,why:'DNS membantu menerjemahkan nama domain, misalnya example.com, menjadi alamat IP.'}
+];
+let current=0,score=0,answered=false;
+const qText=document.getElementById('qText'),answers=document.getElementById('answers'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('nextBtn');
+function renderQuestion(){
+ const item=questions[current];answered=false;
+ document.getElementById('qCount').textContent=`Pertanyaan ${current+1} dari ${questions.length}`;
+ document.getElementById('qScore').textContent=`Skor: ${score}`;
+ document.getElementById('qProgress').style.width=`${current/questions.length*100}%`;
+ qText.textContent=item.q;feedback.textContent='';answers.innerHTML='';nextBtn.disabled=true;
+ item.a.forEach((label,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+label;b.addEventListener('click',()=>chooseAnswer(i));answers.appendChild(b);});
+}
+function chooseAnswer(index){
+ if(answered)return;answered=true;const item=questions[current];const buttons=[...answers.children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.correct)b.classList.add('correct');else if(i===index)b.classList.add('wrong');});
+ if(index===item.correct){score++;feedback.textContent='Benar! '+item.why;}else{feedback.textContent='Belum tepat. '+item.why;}
+ document.getElementById('qScore').textContent=`Skor: ${score}`;nextBtn.disabled=false;
+ nextBtn.textContent=current===questions.length-1?'Lihat hasil':'Soal berikutnya →';
+}
+nextBtn.addEventListener('click',()=>{
+ if(!answered)return;
+ if(current<questions.length-1){current++;renderQuestion();}
+ else{document.getElementById('qCount').textContent='Kuis selesai';document.getElementById('qProgress').style.width='100%';qText.textContent=`Skor akhir kamu: ${score} dari ${questions.length}`;answers.innerHTML='';feedback.textContent=score===3?'Mantap! Semua jawaban benar.': 'Bagus, terus berlatih dan coba ulangi kuisnya.';nextBtn.textContent='Ulangi kuis';nextBtn.disabled=false;nextBtn.onclick=()=>{current=0;score=0;nextBtn.onclick=null;renderQuestion();};}
+});
+renderQuestion();
+</script>
+</body>
+</html>
